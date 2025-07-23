@@ -27,6 +27,7 @@
   "devDependencies": {
     "@mikan/tailwind-config": "workspace:*",
     "@mikan/typescript-config": "workspace:*",
+    "@react-email/preview-server": "4.2.3",
     "@types/nodemailer": "^6.4.17",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
