@@ -22,6 +22,7 @@ function createWindow(): void {
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
     titleBarOverlay: true,
+    alwaysOnTop: is.dev,
     // frame: false, // TODO: determine frameless or not
     // resizable: false, // TODO: decide if I want to allow resizeable
     ...(process.platform === 'linux' ? { icon } : {}),
