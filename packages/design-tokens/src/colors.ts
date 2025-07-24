@@ -37,7 +37,7 @@ export const colors = {
       border: '#d1d5db', // gray-300
       text: '#374151' // gray-700
     },
-    'in-progress': {
+    in_progress: {
       bg: '#eff6ff', // blue-50
       border: '#93c5fd', // blue-300
       text: '#1d4ed8' // blue-700

@@ -1,3 +1,5 @@
+import { ArrowRightFromLine, Circle, CircleFadingArrowUp } from 'lucide-react'
+// ArrowRight | MoveRight
 import { useEffect, useRef, useState } from 'react'
 import type { TaskStatus } from './task-types'
 import { taskStatusOptions } from './task-types'
@@ -58,9 +60,11 @@ export const TaskIcon = ({
     switch (status) {
       case 'complete':
         return <div className={`${baseClasses} rounded-full bg-gray-800`} />
-      case 'in-progress':
+      case 'in_progress':
         return (
           <div className={`${baseClasses} relative overflow-hidden rounded-full`}>
+            {/* <CircleDashed className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" />
+            <CircleFadingArrowUp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" /> */}
             <div className="absolute top-0 left-0 h-20 w-1/2 bg-gray-800" />
           </div>
         )
@@ -68,21 +72,29 @@ export const TaskIcon = ({
         return (
           <div className={`${baseClasses} relative rounded-full`}>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-              <div className="h-0.5 w-3 bg-gray-800" />
+              <ArrowRightFromLine className="h-0.5 w-3 bg-gray-800" />
+              {/* <div className="h-0.5 w-3 bg-gray-800" /> */}
             </div>
           </div>
         )
       case 'appointment':
         return (
           <div className={`${baseClasses} relative rounded-full`}>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+            <CircleFadingArrowUp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" />
+            {/* <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
               <div className="h-0.5 w-3 bg-gray-800" />
               <div className="absolute top-1/2 left-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 transform bg-gray-800" />
-            </div>
+            </div> */}
           </div>
         )
       default:
-        return <div className={`${baseClasses} rounded-full bg-white`} />
+        return (
+          <div className={`${baseClasses} rounded-full bg-white`}>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
+              <Circle className="h-0.5 w-3 bg-gray-800" />
+            </div>
+          </div>
+        )
     }
   })()
 

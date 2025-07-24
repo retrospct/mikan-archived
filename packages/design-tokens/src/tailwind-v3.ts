@@ -19,9 +19,9 @@ export const tailwindV3Colors = {
   'task-todo-border': colors.task.todo.border,
   'task-todo-text': colors.task.todo.text,
 
-  'task-progress-bg': colors.task['in-progress'].bg,
-  'task-progress-border': colors.task['in-progress'].border,
-  'task-progress-text': colors.task['in-progress'].text,
+  'task-progress-bg': colors.task.in_progress.bg,
+  'task-progress-border': colors.task.in_progress.border,
+  'task-progress-text': colors.task.in_progress.text,
 
   'task-complete-bg': colors.task.complete.bg,
   'task-complete-border': colors.task.complete.border,

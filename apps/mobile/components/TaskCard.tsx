@@ -2,7 +2,7 @@ import { Pressable, Text, View } from 'react-native'
 
 interface TaskCardProps {
   title: string
-  status: 'todo' | 'in-progress' | 'complete' | 'appointment'
+  status: 'todo' | 'in_progress' | 'complete' | 'appointment'
   onPress: () => void
 }
 
@@ -10,21 +10,21 @@ export function TaskCard({ title, status, onPress }: TaskCardProps) {
   // Using shared design tokens from @mikan/design-tokens
   const statusColors = {
     todo: 'bg-task-todo-bg border-task-todo-border',
-    'in-progress': 'bg-task-progress-bg border-task-progress-border',
+    in_progress: 'bg-task-progress-bg border-task-progress-border',
     complete: 'bg-task-complete-bg border-task-complete-border',
     appointment: 'bg-task-appointment-bg border-task-appointment-border'
   }
 
   const statusTextColors = {
     todo: 'text-task-todo-text',
-    'in-progress': 'text-task-progress-text',
+    in_progress: 'text-task-progress-text',
     complete: 'text-task-complete-text',
     appointment: 'text-task-appointment-text'
   }
 
   const statusIndicatorColors = {
     todo: 'bg-gray-400',
-    'in-progress': 'bg-blue-500',
+    in_progress: 'bg-blue-500',
     complete: 'bg-green-500',
     appointment: 'bg-yellow-500'
   }

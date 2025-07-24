@@ -10,7 +10,7 @@ export default function TodoApp(): JSX.Element {
     {
       id: '1',
       text: 'Finalize reward tiers',
-      status: 'in-progress',
+      status: 'in_progress',
       aiSuggestion: 'Consider breaking this into smaller tasks for better progress tracking'
     },
     {

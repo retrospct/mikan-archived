@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from 'react-native'
 
 export default function TabOneScreen() {
   const [tasks] = useState([
-    { id: '1', title: 'Finalize reward tiers', status: 'in-progress' as const },
+    { id: '1', title: 'Finalize reward tiers', status: 'in_progress' as const },
     { id: '2', title: 'Design new packaging', status: 'todo' as const },
     { id: '3', title: 'Email Zach - audio mix', status: 'todo' as const },
     { id: '4', title: '10:30am - call w/ Jack', status: 'appointment' as const },

@@ -1,4 +1,4 @@
-export type TaskStatus = 'todo' | 'in-progress' | 'complete' | 'delegated' | 'appointment'
+export type TaskStatus = 'todo' | 'in_progress' | 'complete' | 'delegated' | 'appointment'
 
 export interface Task {
   id: string
@@ -16,7 +16,7 @@ export interface TaskStatusOption {
 
 export const taskStatusOptions: TaskStatusOption[] = [
   { value: 'todo', label: 'To Do', description: 'Not started yet' },
-  { value: 'in-progress', label: 'In Progress', description: 'Currently working on' },
+  { value: 'in_progress', label: 'In Progress', description: 'Currently working on' },
   { value: 'complete', label: 'Complete', description: 'Finished task' },
   { value: 'delegated', label: 'Delegated', description: 'Assigned to someone else' },
   { value: 'appointment', label: 'Appointment', description: 'Scheduled event' }

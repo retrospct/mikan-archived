@@ -29,9 +29,9 @@ export const tailwindV4Theme = {
   '--color-task-todo-border': colors.task.todo.border,
   '--color-task-todo-text': colors.task.todo.text,
 
-  '--color-task-progress-bg': colors.task['in-progress'].bg,
-  '--color-task-progress-border': colors.task['in-progress'].border,
-  '--color-task-progress-text': colors.task['in-progress'].text,
+  '--color-task-progress-bg': colors.task.in_progress.bg,
+  '--color-task-progress-border': colors.task.in_progress.border,
+  '--color-task-progress-text': colors.task.in_progress.text,
 
   '--color-task-complete-bg': colors.task.complete.bg,
   '--color-task-complete-border': colors.task.complete.border,

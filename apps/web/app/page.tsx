@@ -12,7 +12,7 @@ export default function TodoApp() {
     {
       id: '1',
       text: 'Finalize reward tiers',
-      status: 'in-progress',
+      status: 'in_progress',
       aiSuggestion: 'Consider breaking this into smaller tasks for better progress tracking'
     },
     {
