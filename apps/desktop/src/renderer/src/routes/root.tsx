@@ -1,16 +1,62 @@
+import type { NavigationPage } from '@mikan/ui/navigation-panel'
+import { NavigationPanel } from '@mikan/ui/navigation-panel'
 import { Outlet, useRouter } from '@tanstack/react-router'
-import { ArrowLeft, X } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export function RootComponent() {
   const router = useRouter()
+  const [showNavigation, setShowNavigation] = useState(false)
+  const [currentPage, setCurrentPage] = useState<NavigationPage>('today')
+
+  // Update currentPage state based on the current route
+  useEffect(() => {
+    const pathname = router.state.location.pathname
+    switch (pathname) {
+      case '/settings':
+        setCurrentPage('settings')
+        break
+      case '/next':
+        setCurrentPage('next')
+        break
+      case '/someday':
+        setCurrentPage('someday')
+        break
+      default:
+        setCurrentPage('today')
+        break
+    }
+  }, [router.state.location.pathname])
 
   const getCurrentPageTitle = (): string => {
     const pathname = router.state.location.pathname
     switch (pathname) {
       case '/settings':
         return 'Settings'
+      case '/next':
+        return 'Next'
+      case '/someday':
+        return 'Someday'
       default:
         return 'Today'
+    }
+  }
+
+  const handleNavigate = (page: NavigationPage) => {
+    setCurrentPage(page)
+    switch (page) {
+      case 'today':
+        router.navigate({ to: '/' })
+        break
+      case 'settings':
+        router.navigate({ to: '/settings' })
+        break
+      case 'next':
+        router.navigate({ to: '/next' })
+        break
+      case 'someday':
+        router.navigate({ to: '/someday' })
+        break
     }
   }
 
@@ -39,9 +85,9 @@ export function RootComponent() {
               <h3 className="text-2xl font-light text-gray-600 italic">{formattedDate}</h3>
               <div className="h-[0.25px] w-full bg-gray-800" />
             </div>
-            {!isTaskDetail && getCurrentPageTitle() === 'Today' && (
+            {!isTaskDetail && (
               <button
-                onClick={() => router.navigate({ to: '/settings' })}
+                onClick={() => setShowNavigation(true)}
                 className="flex flex-col gap-2 rounded-lg p-2 transition-colors hover:bg-gray-100"
               >
                 <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
@@ -49,19 +95,19 @@ export function RootComponent() {
                 <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
               </button>
             )}
-            {getCurrentPageTitle() === 'Settings' && (
-              <button
-                onClick={() => router.navigate({ to: '/' })}
-                className="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800"
-              >
-                <X />
-              </button>
-            )}
           </div>
         </div>
 
         {/* Page Content */}
         <Outlet />
+
+        {/* Navigation Panel */}
+        <NavigationPanel
+          showNavigation={showNavigation}
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
+          onClose={() => setShowNavigation(false)}
+        />
       </div>
     </div>
   )

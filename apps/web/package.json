@@ -20,6 +20,8 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "^5.2.6",
+    "@fontsource-variable/geist-mono": "^5.2.6",
     "@mikan/eslint-config": "workspace:*",
     "@mikan/tailwind-config": "workspace:*",
     "@mikan/typescript-config": "workspace:*",
