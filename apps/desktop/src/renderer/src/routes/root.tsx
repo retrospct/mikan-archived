@@ -1,36 +1,30 @@
 import type { NavigationPage } from '@mikan/ui/navigation-panel'
 import { NavigationPanel } from '@mikan/ui/navigation-panel'
-import { Outlet, useRouter } from '@tanstack/react-router'
+import { Outlet, useLocation, useRouter } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 export function RootComponent() {
   const router = useRouter()
+  const location = useLocation()
   const [showNavigation, setShowNavigation] = useState(false)
-  const [currentPage, setCurrentPage] = useState<NavigationPage>('today')
 
-  // Update currentPage state based on the current route
-  useEffect(() => {
-    const pathname = router.state.location.pathname
-    switch (pathname) {
+  // Compute current page based on the current pathname (reactive to location changes)
+  const currentPage: NavigationPage = useMemo(() => {
+    switch (location.pathname) {
       case '/settings':
-        setCurrentPage('settings')
-        break
+        return 'settings'
       case '/next':
-        setCurrentPage('next')
-        break
+        return 'next'
       case '/someday':
-        setCurrentPage('someday')
-        break
+        return 'someday'
       default:
-        setCurrentPage('today')
-        break
+        return 'today'
     }
-  }, [router.state.location.pathname])
+  }, [location.pathname])
 
   const getCurrentPageTitle = (): string => {
-    const pathname = router.state.location.pathname
-    switch (pathname) {
+    switch (location.pathname) {
       case '/settings':
         return 'Settings'
       case '/next':
@@ -43,7 +37,6 @@ export function RootComponent() {
   }
 
   const handleNavigate = (page: NavigationPage) => {
-    setCurrentPage(page)
     switch (page) {
       case 'today':
         router.navigate({ to: '/' })
@@ -63,7 +56,7 @@ export function RootComponent() {
   const today = new Date()
   const formattedDate = `${(today.getMonth() + 1).toString().padStart(2, '0')}.${today.getDate().toString().padStart(2, '0')}.${today.getFullYear().toString().slice(-2)}`
 
-  const isTaskDetail = router.state.location.pathname.startsWith('/task/')
+  const isTaskDetail = location.pathname.startsWith('/task/')
 
   return (
     <div className="draggable min-h-screen bg-gray-50 px-8 py-16 font-[family-name:var(--font-geist-sans)]">
