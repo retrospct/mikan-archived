@@ -1,5 +1,5 @@
-import { ArrowRightFromLine, Circle, CircleFadingArrowUp } from 'lucide-react'
-// ArrowRight | MoveRight
+import { cn } from '@mikan/utils'
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TaskStatus } from './task-types'
 import { taskStatusOptions } from './task-types'
@@ -18,7 +18,7 @@ export const TaskIcon = ({
   onHideSelector
 }: TaskIconProps) => {
   const baseClasses =
-    'w-6 h-6 border-2 border-gray-800 cursor-pointer transition-all hover:scale-110 relative'
+    'w-7 h-7 border-2 border-gray-800 cursor-pointer transition-all hover:scale-110 relative'
   const longPressTimer = useRef<NodeJS.Timeout | undefined>(undefined)
   const [isPressed, setIsPressed] = useState(false)
 
@@ -59,42 +59,28 @@ export const TaskIcon = ({
   const iconElement = (() => {
     switch (status) {
       case 'complete':
-        return <div className={`${baseClasses} rounded-full bg-gray-800`} />
+        return <div className={cn(baseClasses, 'rounded-full bg-gray-800')} />
       case 'in_progress':
         return (
-          <div className={`${baseClasses} relative overflow-hidden rounded-full`}>
-            {/* <CircleDashed className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" />
-            <CircleFadingArrowUp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" /> */}
-            <div className="absolute top-0 left-0 h-20 w-1/2 bg-gray-800" />
+          <div className={cn(baseClasses, 'overflow-hidden rounded-full')}>
+            <div className="absolute top-0 left-0 h-7 w-1/2 bg-gray-800" />
           </div>
         )
       case 'delegated':
         return (
-          <div className={`${baseClasses} relative rounded-full`}>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-              <ArrowRightFromLine className="h-0.5 w-3 bg-gray-800" />
-              {/* <div className="h-0.5 w-3 bg-gray-800" /> */}
-            </div>
+          <div className={cn(baseClasses, 'rounded-full')}>
+            <ArrowRight className="h-full w-full text-gray-800" />
           </div>
         )
       case 'appointment':
         return (
-          <div className={`${baseClasses} relative rounded-full`}>
-            <CircleFadingArrowUp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform text-gray-800" />
-            {/* <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-              <div className="h-0.5 w-3 bg-gray-800" />
-              <div className="absolute top-1/2 left-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 transform bg-gray-800" />
-            </div> */}
+          <div className={cn(baseClasses, 'rounded-full')}>
+            <div className="absolute top-1/2 left-1/2 h-0.5 w-full -translate-x-1/2 -translate-y-1/2 rotate-90 transform bg-gray-800" />
+            <div className="absolute top-1/2 left-1/2 h-0.5 w-full -translate-x-1/2 -translate-y-1/2 transform bg-gray-800" />
           </div>
         )
       default:
-        return (
-          <div className={`${baseClasses} rounded-full bg-white`}>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-              <Circle className="h-0.5 w-3 bg-gray-800" />
-            </div>
-          </div>
-        )
+        return <div className={cn(baseClasses, 'rounded-full bg-white')} />
     }
   })()
 
