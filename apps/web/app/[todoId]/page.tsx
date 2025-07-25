@@ -5,7 +5,7 @@ import { TaskStatusSelector } from '@mikan/ui/task-status-selector'
 import type { Task, TaskStatus } from '@mikan/ui/task-types'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 
 // Mock data - in a real app this would come from a database or API
 const mockTasks: Task[] = [
@@ -56,12 +56,13 @@ const mockTasks: Task[] = [
 ]
 
 interface TaskDetailPageProps {
-  params: {
+  params: Promise<{
     todoId: string
-  }
+  }>
 }
 
-export default function TaskDetailPage({ params }: TaskDetailPageProps) {
+export default function TaskDetailPage(props: TaskDetailPageProps) {
+  const params = use(props.params)
   const router = useRouter()
   const [task, setTask] = useState<Task | null>(null)
   const [isEditing, setIsEditing] = useState(false)
@@ -90,7 +91,7 @@ export default function TaskDetailPage({ params }: TaskDetailPageProps) {
           </div>
           <div className="text-center">
             <h1 className="mb-4 text-2xl font-light text-gray-800">Task not found</h1>
-            <p className="text-gray-600">The task you're looking for doesn't exist.</p>
+            <p className="text-gray-600">The task you&apos;re looking for doesn&apos;t exist.</p>
           </div>
         </div>
       </div>
