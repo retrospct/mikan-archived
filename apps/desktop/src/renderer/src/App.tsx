@@ -67,12 +67,25 @@ export default function TodoApp(): JSX.Element {
 
   const [showNavigation, setShowNavigation] = useState(false)
   const [currentPage, setCurrentPage] = useState<NavigationPage>('today')
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null)
+  const [isEditingTask, setIsEditingTask] = useState(false)
+  const [editedTaskText, setEditedTaskText] = useState('')
+  const [editedTaskTime, setEditedTaskTime] = useState('')
 
   const today = new Date()
   const formattedDate = `${(today.getMonth() + 1).toString().padStart(2, '0')}.${today.getDate().toString().padStart(2, '0')}.${today.getFullYear().toString().slice(-2)}`
 
   const updateTaskStatus = (taskId: string, newStatus: TaskStatus) => {
-    setTasks(tasks.map((task) => (task.id === taskId ? { ...task, status: newStatus } : task)))
+    const updatedTasks = tasks.map((task) =>
+      task.id === taskId ? { ...task, status: newStatus } : task
+    )
+    setTasks(updatedTasks)
+
+    // Update selected task if it's the one being updated
+    if (selectedTask && selectedTask.id === taskId) {
+      setSelectedTask({ ...selectedTask, status: newStatus })
+    }
+
     setSelectorState({ isVisible: false, taskId: null, position: { x: 0, y: 0 } })
   }
 
@@ -89,6 +102,39 @@ export default function TodoApp(): JSX.Element {
       }
       setTasks([...tasks, newTaskObj])
       setNewTask('')
+    }
+  }
+
+  const openTaskDetail = (task: Task) => {
+    setSelectedTask(task)
+    setEditedTaskText(task.text)
+    setEditedTaskTime(task.time || '')
+    setIsEditingTask(false)
+  }
+
+  const closeTaskDetail = () => {
+    setSelectedTask(null)
+    setIsEditingTask(false)
+  }
+
+  const saveTaskEdit = () => {
+    if (selectedTask) {
+      const updatedTask = {
+        ...selectedTask,
+        text: editedTaskText,
+        time: editedTaskTime || undefined
+      }
+
+      setTasks(tasks.map((task) => (task.id === selectedTask.id ? updatedTask : task)))
+      setSelectedTask(updatedTask)
+      setIsEditingTask(false)
+    }
+  }
+
+  const deleteTask = (taskId: string) => {
+    setTasks(tasks.filter((task) => task.id !== taskId))
+    if (selectedTask && selectedTask.id === taskId) {
+      closeTaskDetail()
     }
   }
 
@@ -289,11 +335,12 @@ export default function TodoApp(): JSX.Element {
                       onHideSelector={hideSelector}
                     />
                     <div className="flex-1" id={`task-${task.id}`}>
-                      <div
-                        className={`text-lg font-light ${task.status === 'complete' ? 'text-gray-500 line-through' : 'text-gray-800'}`}
+                      <button
+                        onClick={() => openTaskDetail(task)}
+                        className={`w-full text-left text-lg font-light transition-colors hover:text-blue-600 ${task.status === 'complete' ? 'text-gray-500 line-through' : 'text-gray-800'}`}
                       >
                         {task.text}
-                      </div>
+                      </button>
                       <div className="mt-2 h-px bg-gray-300"></div>
                     </div>
                   </div>
@@ -337,25 +384,171 @@ export default function TodoApp(): JSX.Element {
       <div className="not-draggable mx-auto max-w-2xl">
         {/* Header */}
         <div className="mb-12 flex items-center justify-between">
-          <h1 className="text-2xl font-light text-gray-800">Today</h1>
+          {selectedTask ? (
+            <button
+              onClick={closeTaskDetail}
+              className="text-blue-600 transition-colors hover:text-blue-800"
+            >
+              ← Back to tasks
+            </button>
+          ) : (
+            <h1 className="text-2xl font-light text-gray-800">Today</h1>
+          )}
           <div className="flex items-center gap-4">
             <div className="flex flex-col gap-1">
               <h3 className="text-2xl font-light text-gray-600 italic">{formattedDate}</h3>
               <div className="h-[0.25px] w-full bg-gray-800" />
             </div>
-            <button
-              onClick={() => setShowNavigation(true)}
-              className="flex flex-col gap-2 rounded-lg p-2 transition-colors hover:bg-gray-100"
-            >
-              <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
-              <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
-              <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
-            </button>
+            {!selectedTask && (
+              <button
+                onClick={() => setShowNavigation(true)}
+                className="flex flex-col gap-2 rounded-lg p-2 transition-colors hover:bg-gray-100"
+              >
+                <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
+                <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
+                <div className="h-3 w-3 rounded-full border-2 border-gray-300"></div>
+              </button>
+            )}
           </div>
         </div>
 
         {/* Page Content */}
-        {renderPageContent()}
+        {selectedTask ? (
+          /* Task Detail View */
+          <div className="space-y-8">
+            {/* Main task info */}
+            <div className="rounded-lg border border-gray-200 bg-white p-6">
+              <div className="mb-6 flex items-start gap-4">
+                <TaskIcon
+                  status={selectedTask.status}
+                  onStatusChange={(newStatus: TaskStatus) =>
+                    updateTaskStatus(selectedTask.id, newStatus)
+                  }
+                  onShowSelector={() => {
+                    setSelectorState({
+                      isVisible: true,
+                      taskId: selectedTask.id,
+                      position: { x: 100, y: 100 }
+                    })
+                  }}
+                  onHideSelector={hideSelector}
+                />
+                <div className="flex-1">
+                  {isEditingTask ? (
+                    <div className="space-y-4">
+                      <input
+                        type="text"
+                        value={editedTaskText}
+                        onChange={(e) => setEditedTaskText(e.target.value)}
+                        className="w-full border-none bg-transparent text-2xl font-light text-gray-800 outline-none"
+                        autoFocus
+                      />
+                      {(selectedTask.status === 'appointment' || editedTaskTime) && (
+                        <input
+                          type="text"
+                          value={editedTaskTime}
+                          onChange={(e) => setEditedTaskTime(e.target.value)}
+                          placeholder="Time (e.g., 10:30am)"
+                          className="w-full border-none bg-transparent text-lg text-gray-600 outline-none"
+                        />
+                      )}
+                    </div>
+                  ) : (
+                    <div>
+                      <h1
+                        className={`mb-2 text-2xl font-light ${
+                          selectedTask.status === 'complete'
+                            ? 'text-gray-500 line-through'
+                            : 'text-gray-800'
+                        }`}
+                      >
+                        {selectedTask.text}
+                      </h1>
+                      {selectedTask.time && (
+                        <p className="text-lg text-gray-600">{selectedTask.time}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <button
+                  onClick={() => {
+                    if (isEditingTask) {
+                      saveTaskEdit()
+                    } else {
+                      setIsEditingTask(true)
+                    }
+                  }}
+                  className="px-4 py-2 text-sm text-blue-600 transition-colors hover:text-blue-800"
+                >
+                  {isEditingTask ? 'Save' : 'Edit'}
+                </button>
+              </div>
+
+              {/* Status info */}
+              <div className="border-t border-gray-200 pt-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-500">Status:</span>
+                  <span className="text-gray-700 capitalize">
+                    {selectedTask.status.replace('_', ' ')}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* AI Suggestion */}
+            {selectedTask.aiSuggestion && (
+              <div className="rounded-lg border-l-4 border-blue-200 bg-blue-50 p-4">
+                <h3 className="mb-2 text-sm font-medium text-blue-800">💡 AI Suggestion</h3>
+                <p className="text-sm text-blue-700">{selectedTask.aiSuggestion}</p>
+              </div>
+            )}
+
+            {/* Task Metadata */}
+            <div className="rounded-lg border border-gray-200 bg-white p-6">
+              <h3 className="mb-4 text-lg font-medium text-gray-800">Task Details</h3>
+              <div className="space-y-3 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-500">Task ID:</span>
+                  <span className="font-mono text-gray-700">{selectedTask.id}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-500">Created:</span>
+                  <span className="text-gray-700">Today</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-500">Last Modified:</span>
+                  <span className="text-gray-700">Today</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  setSelectorState({
+                    isVisible: true,
+                    taskId: selectedTask.id,
+                    position: { x: 200, y: 200 }
+                  })
+                }}
+                className="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-white transition-colors hover:bg-blue-700"
+              >
+                Change Status
+              </button>
+              <button
+                onClick={() => {
+                  deleteTask(selectedTask.id)
+                }}
+                className="rounded-lg border border-red-300 px-4 py-3 text-red-600 transition-colors hover:bg-red-50"
+              >
+                Delete Task
+              </button>
+            </div>
+          </div>
+        ) : (
+          renderPageContent()
+        )}
 
         {/* Navigation Panel */}
         <NavigationPanel

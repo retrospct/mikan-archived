@@ -291,11 +291,12 @@ export default function TodoApp() {
                       onHideSelector={hideSelector}
                     />
                     <div className="flex-1" id={`task-${task.id}`}>
-                      <div
-                        className={`text-lg font-light ${task.status === 'complete' ? 'text-gray-500 line-through' : 'text-gray-800'}`}
+                      <a
+                        href={`/${task.id}`}
+                        className={`block cursor-pointer text-lg font-light transition-colors hover:text-blue-600 ${task.status === 'complete' ? 'text-gray-500 line-through' : 'text-gray-800'}`}
                       >
                         {task.text}
-                      </div>
+                      </a>
                       <div className="mt-2 h-px bg-gray-300"></div>
                     </div>
                   </div>
