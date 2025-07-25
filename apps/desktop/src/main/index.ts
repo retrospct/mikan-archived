@@ -16,8 +16,8 @@ import icon from '../../resources/icon.png?asset'
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 480, // 402 | 393
-    height: 874, // 874 | 852
+    width: 480, // 402 | 393 | 440 | 480
+    height: 956, // 874 | 852 | 956
     show: false,
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
