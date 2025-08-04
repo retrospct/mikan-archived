@@ -1,6 +1,49 @@
 # Mikan
 
-A minimalist daily to do AI assistant that proactively helps you get things done.
+Mikan is a minimalist daily to-do companion that proactively helps you get things done. Add a to-do task, and Mikan will JUMP (Just Understand, Make Progress) start the work, saving you time and keeping you focused. We all procrastinate, but Mikan is here to inspire you and guide you into the flow state, making you feel motivated and focused to get things done.
+
+## How does it work?
+
+Think of Mikan as your loyal productivity companion, much like our real-life furry friends. You can set Mikan up to use your emails, files, documents, websites, integrations, and MCP connections as context to work on your to-do tasks. For example, if you entered "Cook dinner":
+
+1. Mikan will search for relevant content from your personal knowledge base, then grab some popular weeknight recipes from the web.
+2. It'll then present to you its findings, such as a list of recipes, with follow-up questions like "What kind of food are you in the mood for?" or "What are some ingredients you want to use?"
+3. You can type or speak your responses, or take a picture of some ingredients to expand Mikan's knowledge about the task.
+4. It'll then find more recipes with the updated context for you to choose from.
+5. Let's say you found something you like. Mikan will try to provide helpful content, like a shopping or ingredients list with instructions to cook dinner.
+
+Mikan works with you to get things done, iterating on tasks in a flow state. Here are a few more ways Mikan makes you more productive:
+
+- "Reply to Jenny" => Let Mikan create a draft using context from the email thread, meeting notes, documents, and more to create a reply in your writing style with relevant information.
+- "Meet with Scott & Stephen" => Gather relevant content and information for you to reference along with some talking points to use during the meeting.
+- "Clean up the garage" => Find helpful DIY organization ideas and suggestions based on what Mikan knows about you, such as your hobbies (woodworking, snowboarding, etc.).
+
+## What is a Mikan?
+
+Mikan is the product mascot and logo. Mikan is an orange colored Husky/Akita mixed dog with playful and friendly energy. We use Mikan, an anthropomorphised dog, to help convey complex concepts, tedious tasks, and features in a friendly and easy-to-understand way. Here are a few examples:
+
+### Train Mikan
+
+Just like teaching your dog how to sit or roll over. You can train Mikan to do tricks by adding integrations, files, and tools that it will use.
+
+1. Similar in architecture to the project knowledge base used in Claude Projects, except the focus is on the best user experience, and the knowledge base can be populated by the AI agent using content from files, multimodal inputs, MCP, tools, other AI agents, and integrations. [[Claude Projects](https://support.anthropic.com/en/articles/9517075-what-are-projects) | [Claude Projects Announcement](https://www.anthropic.com/news/projects)]
+1. Mikan can use MCP and other integrations to create and manage context
+
+### Feed Mikan
+
+A fun way to frame how a user provides context for Mikan to process and use. The user experience should aim to invoke the joy of throwing your dog (Mikan) a treat to eat, except in this case, you're feeding it multimodal input, files, MCP, and other integrations.
+
+1. Capture context, quickly and without friction
+2. Quickly capture/input content like links, documents, images, videos, audio, and text
+3. Uses sources like a quick capture UI, MCP, files, folders, screenshots, meetings, integrations, tweets, emails, messages, and calendars
+
+### Vibe with Mikan
+
+Effortlessly iterate on the content created by Mikan. Mikan is here to inspire you and guide you into the flow state, making you feel inspired, motivated, and focused to get things done.
+
+1. Automatically associates relevant context with a to-do task
+1. Enrich to-do tasks with organized context
+1. Users can manually add context to a to-do task
 
 > This README is a WIP of raw content. It'll be cleaned up in later commits once the project is out of early concept and ideation.
 
@@ -22,53 +65,6 @@ A minimalist daily to do AI assistant that proactively helps you get things done
 └── scripts
 ```
 
-## To Do
-
-- [ ] Finish monorepo configuration and setup
-  - [ ] TailwindCSS
-  - [ ] ESLint + Prettier + TypeScript
-- [ ] AI & APIs
-  - [ ] Architect the AI & App APIs
-  - [ ] Prioritize speed over perfect
-    - [ ] Add AI capabilities through AI SDK
-  - [ ] Keep privacy in mind
-  - [ ] Vector DB research on local or how to secure it if not
-- [ ] Desktop
-  - [ ] Configure to use shared packages (where it makes sense)
-  - [ ] Set sandbox, node integration, dev, and build configs
-  - [ ] Working correctly with monorepo and shared packages
-  - [ ] Add and configure vitest
-  - [ ] Add and configure playwright E2E
-- [ ] Web
-  - [ ] Configure to use shared packages
-  - [ ] Add and configure vitest
-  - [ ] Add and configure playwright E2E
-- [ ] Mobile
-  - [ ] Configure to use shared packages
-  - [ ] Configure and setup react native and expo
-  - [ ] Working correctly with monorepo and shared packages
-  - [ ] Add and configure vitest or similar
-  - [ ] Add and configure playwright E2E or similar
-- [ ] Docs
-  - [ ] Create a landing page
-    - [ ] Add my x profile and project github
-  - [ ] Add basic email wait list signup
-  - [ ] Decide on how and when to send updates to wait listers
-- [ ] Packages
-  - [ ] @mikan/utils - finish setup and configuration
-  - [ ] @mikan/ui - Shared UI react components. finish setup and configuration (decide on naming convention)
-  - [ ] @mikan/ui-rn - react native versions of UI components
-    - [ ] Plan for how React Native components will be built
-  - [ ] @mikan/emails - create this email templates and sending package
-  - [ ] @mikan/api - shared fetchers or api calling between nextjs + RN + electron-vite
-  - [ ] @mikan/drizzle? or prisma?
-  - [ ] @mikan/tailwind-config - finish configuring and setup
-  - [ ] @mikan/testing - shared configs, vitest, and react-testing-library setups
-- [ ] Add referrals embed from [dub.co referrals embed](https://dub.co/docs/sdks/embed/referrals)
-- [ ] Consider installing and using [Consola](https://github.com/unjs/consola)
-- [ ] Consider adding [repobeats](https://repobeats.axiom.co/) and [contrib.rocks](https://contrib.rocks/)
-- [x] Add git-cliff for versioning and changelog generating
-
 ## Tech Stack
 
 - Frontend: Next.js, TypeScript, Tailwind CSS, ShadCN, MagicUI
@@ -77,32 +73,6 @@ A minimalist daily to do AI assistant that proactively helps you get things done
 - AI: TBD
 - Deployment: Vercel (Frontend), TBD (Backend)
 - Analytics: TBD (PostHog? VA? ??)
-
-## Views & Pages
-
-- Home
-  - Default view: Minimalist to do list using @today-card.png as inspiration with to do tasks and minimal indicators of associated context and AI drafts.
-  - To Do - expanded view: clicking on a To Do item expands a UI with added UI/UX for managing currently associated context, options to add more context, view AI drafts AI input.
-- Next: Same style as Home but using @next-card.png as inspiration with added UI/UX for managing associated context and AI input.
-- Capture: A quick capture input similar to the [lazy.so](https://lazy.so) UI but more focus an intuitive and easy UI to add links, screenshots, files, @context-from-integration, and/or @context-from-mcp.
-- Sign up/Login
-- Settings
-  - Personal Context
-    - Permissions
-    - Manage local context
-    - Manage vector DB context (TBD, if needed)
-    - Manage MCP integrations
-    - Manage other integrations
-  - Selfs: user writing styles and personalizations generated from personal context or user created.
-    - Professional
-    - Friends
-    - Family
-    - My Boss (style used to generate content from me to my boss)
-    - {{ insert more examples here }}
-  - Preferences
-    - Profile
-    - Security
-    - Advanced
 
 ## Key Features
 
