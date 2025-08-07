@@ -15,55 +15,66 @@ graph TB
     subgraph "Client Applications"
         WEB[Web App - Next.js]
         DESKTOP[Desktop App - Electron]
-        MOBILE[Mobile App - React Native/Expo]
     end
 
-    subgraph "Shared Packages"
-        UI[@mikan/ui]
-        API[@mikan/api]
-        UTILS[@mikan/utils]
-        TOKENS[@mikan/design-tokens]
+    subgraph "Processing Layer"
+        LOCAL[Local AI Processing]
+        CLOUD[Cloud AI Services]
+        ROUTER[Processing Router]
     end
 
     subgraph "Backend Services"
-        CORE[Core API - FastAPI]
+        CORE[Core API]
         AI[AI Processing Service]
         CONTEXT[Context Management Service]
         INTEGRATION[Integration Service]
+        FILE_MGR[File Management Service]
     end
 
     subgraph "Data Layer"
         DB[(PostgreSQL + Drizzle)]
         VECTOR[(Vector Database)]
         CACHE[(Redis Cache)]
-        FILES[(File Storage)]
+        OBJECT_STORE[(Object Storage)]
+    end
+
+    subgraph "Local Context Sources"
+        MCP[MCP Servers]
+        LOCAL_FILES[Local Files]
+        DEV_TOOLS[Development Tools]
+        PROJECT_CONTEXT[Project Context]
     end
 
     subgraph "External Services"
-        MCP[MCP Servers]
         INTEGRATIONS[Third-party APIs]
-        AI_PROVIDERS[AI Providers]
+        AI_PROVIDERS[Cloud AI Providers]
     end
 
-    WEB --> UI
-    DESKTOP --> UI
-    MOBILE --> UI
+    WEB --> CORE
+    DESKTOP --> CORE
 
-    UI --> API
-    API --> CORE
+    CORE --> ROUTER
+    ROUTER --> LOCAL
+    ROUTER --> CLOUD
 
     CORE --> AI
     CORE --> CONTEXT
     CORE --> INTEGRATION
+    CORE --> FILE_MGR
 
     AI --> VECTOR
     CONTEXT --> DB
     CONTEXT --> CACHE
+    FILE_MGR --> OBJECT_STORE
+
     INTEGRATION --> MCP
+    INTEGRATION --> LOCAL_FILES
+    INTEGRATION --> DEV_TOOLS
+    INTEGRATION --> PROJECT_CONTEXT
     INTEGRATION --> INTEGRATIONS
 
-    AI --> AI_PROVIDERS
-    CORE --> FILES
+    LOCAL --> LOCAL_FILES
+    CLOUD --> AI_PROVIDERS
 ```
 
 ### Data Flow Architecture
@@ -98,6 +109,93 @@ sequenceDiagram
     Client-->>User: Show draft for review
 ```
 
+## Processing Strategy
+
+### Hybrid Local and Cloud Processing
+
+The system intelligently routes processing between local and cloud services based on multiple factors:
+
+#### Processing Decision Matrix
+
+| Factor           | Local Processing                  | Cloud Processing                         |
+| ---------------- | --------------------------------- | ---------------------------------------- |
+| **Privacy**      | Sensitive personal data           | Non-sensitive or anonymized data         |
+| **Performance**  | Real-time responses needed        | Complex analysis acceptable with latency |
+| **Cost**         | High-frequency operations         | Occasional complex operations            |
+| **Capability**   | Basic text processing, embeddings | Advanced AI models, specialized tasks    |
+| **Connectivity** | Offline or poor connection        | Stable internet connection               |
+
+#### Processing Router Logic
+
+```typescript
+interface ProcessingRouter {
+  // Route processing based on context and requirements
+  routeProcessing(task: ProcessingTask): ProcessingTarget
+
+  // Evaluate processing options
+  evaluateOptions(data: ProcessingData, requirements: ProcessingRequirements): ProcessingDecision
+
+  // Handle fallbacks when preferred method fails
+  handleFallback(originalTarget: ProcessingTarget, error: ProcessingError): ProcessingTarget
+}
+
+interface ProcessingDecision {
+  target: 'local' | 'cloud'
+  reasoning: string[]
+  fallbackOptions: ProcessingTarget[]
+  estimatedCost: number
+  estimatedLatency: number
+}
+```
+
+### MCP Server Integration
+
+The system leverages MCP (Model Context Protocol) servers to access local development context, similar to how Claude Desktop and modern code editors work:
+
+#### MCP Integration Architecture
+
+```mermaid
+graph LR
+    subgraph "Mikan Core"
+        TASK[Task Processor]
+        CONTEXT[Context Manager]
+        AI[AI Pipeline]
+    end
+
+    subgraph "MCP Layer"
+        MCP_MGR[MCP Manager]
+        MCP_PROXY[MCP Proxy]
+    end
+
+    subgraph "Local Context Sources"
+        FS[File System MCP]
+        GIT[Git MCP]
+        DEV[Dev Tools MCP]
+        PROJ[Project MCP]
+        CUSTOM[Custom MCPs]
+    end
+
+    TASK --> CONTEXT
+    CONTEXT --> MCP_MGR
+    MCP_MGR --> MCP_PROXY
+
+    MCP_PROXY --> FS
+    MCP_PROXY --> GIT
+    MCP_PROXY --> DEV
+    MCP_PROXY --> PROJ
+    MCP_PROXY --> CUSTOM
+
+    MCP_PROXY --> AI
+```
+
+#### MCP Capabilities
+
+- **File System Access**: Read project files, documentation, configuration
+- **Git Integration**: Access commit history, branch information, diff analysis
+- **Development Tools**: Interact with build systems, test runners, linters
+- **Project Context**: Understand project structure, dependencies, patterns
+- **Custom Extensions**: User-defined MCP servers for specialized workflows
+
 ## Components and Interfaces
 
 ### Core Components
@@ -118,12 +216,22 @@ sequenceDiagram
 
 #### 3. AI Processing Pipeline
 
-- **ContentAnalyzer**: Processes and categorizes input content
+- **ProcessingRouter**: Intelligently routes processing between local and cloud services
+- **ContentAnalyzer**: Processes and categorizes input content using optimal processing method
 - **TaskUnderstanding**: Interprets user intent and task requirements
 - **DraftCreator**: Generates contextual drafts and suggestions
 - **StyleLearner**: Learns and applies user writing style
+- **LocalProcessor**: Handles privacy-sensitive and performance-critical local processing
+- **CloudProcessor**: Manages cloud-based AI services for advanced capabilities
 
-#### 4. User Interface Components
+#### 4. File Management System
+
+- **FileManager**: Central orchestrator for file operations and storage
+- **FileProcessor**: Handles file upload, validation, and processing
+- **StorageAdapter**: Abstraction layer for different storage backends
+- **SecurityManager**: Manages file access permissions and encryption
+
+#### 5. User Interface Components
 
 - **QuickCapture**: Unified input interface for all content types
 - **TaskView**: Main task display and interaction interface
