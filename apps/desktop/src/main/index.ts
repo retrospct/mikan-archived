@@ -28,7 +28,9 @@ function createWindow(): void {
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
-      sandbox: false // TODO: tbd if needed, can be security issue
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false
       // nodeIntegration: true // TODO: tbd if needed, can be security issue
     }
   })
