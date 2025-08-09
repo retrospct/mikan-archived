@@ -31,7 +31,6 @@ function createWindow(): void {
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false
-      // nodeIntegration: true // TODO: tbd if needed, can be security issue
     }
   })
 

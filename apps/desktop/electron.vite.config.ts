@@ -26,7 +26,7 @@ export default defineConfig({
         target: 'react',
         autoCodeSplitting: true,
         routesDirectory: 'src/renderer/src/routes',
-        enableRouteGeneration: false
+        enableRouteGeneration: false // TODO: re-enable this file based routing
       }),
       react(),
       tailwindcss()
