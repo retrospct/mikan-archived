@@ -16,7 +16,7 @@
     "@mikan/utils": "workspace:*",
     "@react-email/components": "^0.3.1",
     "lucide-react": "^0.525.0",
-    "nodemailer": "^7.0.5",
+    "nodemailer": "^7.0.11",
     "react-email": "^4.2.3",
     "resend": "^4.7.0"
   },
